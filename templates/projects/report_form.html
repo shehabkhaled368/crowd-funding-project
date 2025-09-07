@@ -1,0 +1,12 @@
+{% extends "home/base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="container my-4" style="max-width:600px">
+    <h4 class="mb-3">{{ title }}</h4>
+    <form method="post">
+        {% csrf_token %}
+        <div class="mb-3">{{ form.reason.label_tag }} {{ form.reason }}</div>
+        <button class="btn btn-danger">Submit</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends "home/base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="auth-form">
+    <h2>Edit Profile</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- First Name -->
+        <div class="mb-3">
+            <label for="id_first_name" class="form-label">First Name</label>
+            {{ user_form.first_name }}
+        </div>
+
+        <!-- Last Name -->
+        <div class="mb-3">
+            <label for="id_last_name" class="form-label">Last Name</label>
+            {{ user_form.last_name }}
+        </div>
+
+        <!-- Email -->
+        <div class="mb-3">
+            <label for="id_email" class="form-label">Email</label>
+            {{ user_form.email }}
+        </div>
+
+        <!-- Phone Number -->
+        <div class="mb-3">
+            <label for="id_phone_number" class="form-label">Phone Number</label>
+            {{ profile_form.phone_number }}
+        </div>
+
+        <!-- Birth Date -->
+        <div class="mb-3">
+            <label for="id_birth_date" class="form-label">Birth Date</label>
+            {{ profile_form.birth_date }}
+        </div>
+
+        <!-- Facebook -->
+        <div class="mb-3">
+            <label for="id_facebook" class="form-label">Facebook</label>
+            {{ profile_form.facebook }}
+        </div>
+
+        <!-- City -->
+        <div class="mb-3">
+            <label for="id_city" class="form-label">City</label>
+            {{ profile_form.city }}
+        </div>
+
+        <!-- Profile Image -->
+        <div class="mb-3">
+            <label for="id_image" class="form-label">Profile Image</label>
+            {% if request.user.profile.image %}
+            <div class="mb-2">
+                <img src="{{ request.user.profile.image.url }}" alt="Profile" class="img-thumbnail" width="120">
+            </div>
+            {% endif %}
+            {{ profile_form.image }}
+        </div>
+
+        <!-- Buttons -->
+        <div class="d-flex flex-wrap gap-2 mt-3">
+            <button type="submit" class="btn btn-primary px-4">Save Changes</button>
+            <a href="{% url 'accounts:profile' %}" class="btn btn-secondary px-4">Back to Profile</a>
+            <a href="{% url 'projects:my_projects' %}" class="btn btn-success px-4">My Projects</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Cannot Cancel Project</h2>
+<p>The project "{{ project.title }}" has donations more than 25% of the target, so it cannot be cancelled.</p>
+{% endblock %}

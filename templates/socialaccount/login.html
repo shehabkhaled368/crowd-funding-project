@@ -1,0 +1,12 @@
+{% extends "home/base.html" %}
+
+{% block title %}Facebook Login{% endblock %}
+
+{% block content %}
+<div class="auth-form">
+    <h2 class="text-center">Logging in with Facebook</h2>
+    <p class="text-center">Please wait... or confirm your account details below:</p>
+
+    {{ block.super }}
+</div>
+{% endblock %}

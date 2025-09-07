@@ -1,0 +1,23 @@
+{% extends "home/base.html" %}
+{% block title %}My Projects{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>My Projects</h2>
+    <a href="{% url 'projects:create' %}" class="btn btn-primary mb-3">+ Create New Project</a>
+
+    {% if projects %}
+        <div class="list-group">
+            {% for project in projects %}
+                <a href="{% url 'projects:detail' project.pk %}" class="list-group-item list-group-item-action">
+                    <h5>{{ project.title }}</h5>
+                    <p>{{ project.details|truncatewords:20 }}</p>
+                    <small>Category: {{ project.category.name }} | Donations: {{ project.donations.count }}</small>
+                </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>You have not created any projects yet.</p>
+    {% endif %}
+</div>
+{% endblock %}
